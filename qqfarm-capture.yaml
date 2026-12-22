@@ -6,7 +6,8 @@ icon: "gamecontroller.fill"
 
 mitm:
   hostnames:
-    - gate-obt.nqf.qq.com
+    includes:
+      - gate-obt.nqf.qq.com
 
 http_captures:
   - gate-obt.nqf.qq.com

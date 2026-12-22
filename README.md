@@ -37,7 +37,7 @@ wss://gate-obt.nqf.qq.com/prod/ws?platform=qq&ver=1.18.2.25_20261218&code=XXXXXX
 
 按下面顺序检查：
 
-1. **确认模块已启用**：Egern → 工具 → 模块，确认「QQ 经典农场 Code 抓取」开关为开启状态，并且模块内能看到 MITM 域名 `gate-obt.nqf.qq.com`。
+1. **确认模块已启用**：Egern → 工具 → 模块 → 预览，确认「MITM」一栏显示 `gate-obt.nqf.qq.com`（如果 MITM 一栏为空，请删除模块后重新安装最新订阅）。
 2. **确认已开启 MITM（HTTPS 解密）**：Egern → 全部连接 → 右上角 `...` → 开启全局 MITM；同时确认模块的 MITM 主机列表没有被禁用。
 3. **确认证书已安装并完全信任**：Egern → 工具 → 证书 → 生成新证书 → 安装新证书；然后到 iOS「设置 → 通用 → 关于本机 → 证书信任设置」中打开 Egern 证书的完全信任。
 4. **确认请求是否被解密**：开启模块自带的 HTTP 抓包后，彻底退出 QQ 并重新进入 QQ 经典农场，然后在 Egern 的 HTTP 抓包里搜索 `gate-obt.nqf.qq.com`。
