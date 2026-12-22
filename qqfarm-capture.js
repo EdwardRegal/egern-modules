@@ -1,7 +1,8 @@
 // QQ 经典农场 Code 抓取 - Egern 模块脚本
 // 仅读取网关握手 URL 中的参数，不修改、不拦截请求。
 
-const GATEWAY_HOST_RE = /^(?:(?:https?|wss?):\/\/)?gate-obt\.nqf\.qq\.com(?:[:/]|$)/i;
+const GATEWAY_HOST_RE = /(?:^|\/\/)gate-obt\.nqf\.qq\.com(?:[:/]|$)/i;
+const GATEWAY_PATH_RE = /\/prod\/ws(?:\?|#|$)/i;
 const STORAGE_KEY = 'qqfarm_capture_last';
 const DEDUPE_MS = 15000;
 const NOISE_CODE_RE = /^(?:0|1|true|false|null|undefined)$/i;
@@ -72,7 +73,12 @@ function saveLast(ctx, value) {
 export default async function (ctx) {
   try {
     const url = ctx && ctx.request && ctx.request.url ? String(ctx.request.url) : '';
-    if (!GATEWAY_HOST_RE.test(url)) return;
+    try {
+      console.log('[qqfarm-capture] invoked, path=' + (url.split('?')[0] || ''));
+    } catch (e) {
+      // 忽略日志异常。
+    }
+    if (!GATEWAY_HOST_RE.test(url) && !GATEWAY_PATH_RE.test(url)) return;
 
     const params = parseQuery(url);
     const code = (params.code || params.Code || '').trim();

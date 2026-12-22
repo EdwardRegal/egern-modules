@@ -6,8 +6,7 @@ icon: "gamecontroller.fill"
 
 mitm:
   hostnames:
-    includes:
-      - gate-obt.nqf.qq.com
+    - gate-obt.nqf.qq.com
 
 http_captures:
   - gate-obt.nqf.qq.com
@@ -15,7 +14,7 @@ http_captures:
 scriptings:
   - http_request:
       name: "QQ 经典农场 Code 抓取"
-      match: "^(?:(?:https?|wss?)://)?gate-obt\\.nqf\\.qq\\.com(?:[:/]|$)"
+      match: "^(?:https?|wss?)://gate-obt\\.nqf\\.qq\\.com/"
       script_url: "https://raw.githubusercontent.com/EdwardRegal/qqfarm-egern-module/main/qqfarm-capture.js"
       update_interval: 86400
       timeout: 10
