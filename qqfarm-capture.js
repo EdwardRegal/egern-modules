@@ -42,6 +42,33 @@ function isValidCode(code) {
   return true;
 }
 
+function readLast(ctx) {
+  try {
+    if (ctx && ctx.storage && typeof ctx.storage.getJSON === 'function') {
+      return ctx.storage.getJSON(STORAGE_KEY);
+    }
+    if (ctx && ctx.storage && typeof ctx.storage.get === 'function') {
+      const raw = ctx.storage.get(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    }
+  } catch (e) {
+    return null;
+  }
+  return null;
+}
+
+function saveLast(ctx, value) {
+  try {
+    if (ctx && ctx.storage && typeof ctx.storage.setJSON === 'function') {
+      ctx.storage.setJSON(STORAGE_KEY, value);
+    } else if (ctx && ctx.storage && typeof ctx.storage.set === 'function') {
+      ctx.storage.set(STORAGE_KEY, JSON.stringify(value));
+    }
+  } catch (e) {
+    // 存储失败不能影响通知与复制。
+  }
+}
+
 export default async function (ctx) {
   try {
     const url = ctx && ctx.request && ctx.request.url ? String(ctx.request.url) : '';
@@ -49,15 +76,17 @@ export default async function (ctx) {
 
     const params = parseQuery(url);
     const code = (params.code || params.Code || '').trim();
+
+    try {
+      console.log('[qqfarm-capture] matched gateway request, hasCode=' + Boolean(code));
+    } catch (e) {
+      // 忽略日志异常。
+    }
+
     if (!isValidCode(code)) return;
 
     const now = Date.now();
-    let last = null;
-    try {
-      last = ctx.storage.getJSON(STORAGE_KEY);
-    } catch (e) {
-      last = null;
-    }
+    const last = readLast(ctx);
     if (last && last.code === code && now - Number(last.at || 0) < DEDUPE_MS) {
       return;
     }
@@ -68,7 +97,7 @@ export default async function (ctx) {
 
     if (platform && platform !== 'qq') return;
 
-    ctx.storage.setJSON(STORAGE_KEY, {
+    saveLast(ctx, {
       code: code,
       platform: platform || 'qq',
       clientVersion: clientVersion,
@@ -76,17 +105,30 @@ export default async function (ctx) {
       at: now,
     });
 
-    ctx.notify({
-      title: 'QQ 经典农场 Code 已捕获',
-      subtitle: clientVersion ? `版本 ${clientVersion} · 点击通知复制 Code` : '点击通知复制 Code',
-      body: code,
-      sound: true,
-      duration: 10,
-      action: {
-        type: 'clipboard',
-        text: code,
-      },
-    });
+    try {
+      ctx.notify({
+        title: 'QQ 经典农场 Code 已捕获',
+        subtitle: clientVersion ? `版本 ${clientVersion} · 点击通知复制 Code` : '点击通知复制 Code',
+        body: code,
+        sound: true,
+        duration: 10,
+        action: {
+          type: 'clipboard',
+          text: code,
+        },
+      });
+    } catch (e) {
+      // 某些版本不支持 notification action，退回到普通通知。
+      try {
+        ctx.notify({
+          title: 'QQ 经典农场 Code 已捕获',
+          body: code,
+          sound: true,
+        });
+      } catch (err) {
+        // 通知失败也不能影响游戏连接。
+      }
+    }
   } catch (e) {
     // 抓取失败不能影响游戏正常连接。
   }
