@@ -1,8 +1,8 @@
 name: "NodeSeek → NodeDock"
 description: "点开 NodeSeek 帖子链接时直接在 NodeDock 中打开（nodedock://topic/<id>?floor=<楼层>），NodeDock 自身请求不受影响。"
 author: "EdwardRegal"
-homepage: "https://github.com/EdwardRegal/nodedock-egern-module"
-manual: "https://github.com/EdwardRegal/nodedock-egern-module#readme"
+homepage: "https://github.com/EdwardRegal/egern-modules/tree/main/nodedock"
+manual: "https://github.com/EdwardRegal/egern-modules/tree/main/nodedock#readme"
 icon: "arrow.up.forward.app"
 open_url: "nodedock://"
 # Safari 等浏览器会对 Cloudflare 站点走 HTTP/3（QUIC），MITM 解不开 QUIC，
@@ -19,7 +19,7 @@ scriptings:
   - http_request:
       name: "NodeSeek 帖子跳转 NodeDock"
       match: "^https?://(www\\.)?nodeseek\\.com/post-\\d+"
-      script_url: "https://raw.githubusercontent.com/EdwardRegal/nodedock-egern-module/main/nodedock-redirect.js"
+      script_url: "https://raw.githubusercontent.com/EdwardRegal/egern-modules/main/nodedock/nodedock-redirect.js"
       update_interval: 86400
       timeout: 10
 mitm:

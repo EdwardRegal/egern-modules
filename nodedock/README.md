@@ -11,13 +11,13 @@ Telegram 点链接 → Safari 发起请求 → Egern 本地返回 302 → nodedo
 复制模块订阅地址：
 
 ```text
-https://raw.githubusercontent.com/EdwardRegal/nodedock-egern-module/main/nodedock-redirect.yaml
+https://raw.githubusercontent.com/EdwardRegal/egern-modules/main/nodedock/nodedock-redirect.yaml
 ```
 
 如果手机网络访问不了 `raw.githubusercontent.com`，改用 jsDelivr：
 
 ```text
-https://cdn.jsdelivr.net/gh/EdwardRegal/nodedock-egern-module@main/nodedock-redirect.yaml
+https://cdn.jsdelivr.net/gh/EdwardRegal/egern-modules@main/nodedock/nodedock-redirect.yaml
 ```
 
 1. 打开 Egern → **工具** → **模块** → 右上角 `+` → 粘贴上面的地址 → 保存。

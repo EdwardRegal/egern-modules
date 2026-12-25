@@ -7,7 +7,7 @@
 1. 复制模块订阅地址：
 
    ```text
-   https://raw.githubusercontent.com/EdwardRegal/nodeseek-egern-module/main/nodeseek.yaml
+   https://raw.githubusercontent.com/EdwardRegal/egern-modules/main/nodeseek/nodeseek.yaml
    ```
 
 2. 打开 Egern → **工具** → **模块** → 右上角 `+` → 粘贴上面的地址 → 保存。
@@ -19,7 +19,7 @@
 如果手机网络无法访问 `raw.githubusercontent.com`，可以改用 jsDelivr 镜像：
 
 ```text
-https://cdn.jsdelivr.net/gh/EdwardRegal/nodeseek-egern-module@main/nodeseek.yaml
+https://cdn.jsdelivr.net/gh/EdwardRegal/egern-modules@main/nodeseek/nodeseek.yaml
 ```
 
 ## 说明

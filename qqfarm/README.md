@@ -9,7 +9,7 @@
 1. 复制模块订阅地址：
 
    ```text
-   https://raw.githubusercontent.com/EdwardRegal/qqfarm-egern-module/main/qqfarm-capture.yaml
+   https://raw.githubusercontent.com/EdwardRegal/egern-modules/main/qqfarm/qqfarm-capture.yaml
    ```
 
 2. 打开 Egern → **工具** → **模块** → 右上角 `+` → 粘贴上面的地址 → 保存。
@@ -49,7 +49,7 @@ wss://gate-obt.nqf.qq.com/prod/ws?platform=qq&ver=1.18.2.25_20261218&code=XXXXXX
 如果手机网络无法访问 `raw.githubusercontent.com`，可以改用 jsDelivr 镜像安装模块：
 
 ```text
-https://cdn.jsdelivr.net/gh/EdwardRegal/qqfarm-egern-module@main/qqfarm-capture.yaml
+https://cdn.jsdelivr.net/gh/EdwardRegal/egern-modules@main/qqfarm/qqfarm-capture.yaml
 ```
 
 ## 注意事项

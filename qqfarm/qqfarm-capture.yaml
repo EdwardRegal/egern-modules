@@ -1,7 +1,7 @@
 name: "QQ 经典农场 Code 抓取"
 description: "抓取 QQ 经典农场网关握手链接中的登录 code，通知并一键复制到剪贴板"
 author: "EdwardRegal"
-homepage: "https://github.com/EdwardRegal/qqfarm-egern-module"
+homepage: "https://github.com/EdwardRegal/egern-modules/tree/main/qqfarm"
 icon: "gamecontroller.fill"
 
 mitm:
@@ -15,7 +15,7 @@ scriptings:
   - http_request:
       name: "QQ 经典农场 Code 抓取"
       match: "^(?:https?|wss?)://gate-obt\\.nqf\\.qq\\.com/"
-      script_url: "https://raw.githubusercontent.com/EdwardRegal/qqfarm-egern-module/main/qqfarm-capture.js"
+      script_url: "https://raw.githubusercontent.com/EdwardRegal/egern-modules/main/qqfarm/qqfarm-capture.js"
       update_interval: 86400
       timeout: 10
       body_required: false

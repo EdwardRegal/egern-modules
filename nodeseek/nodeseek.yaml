@@ -1,7 +1,7 @@
 name: "NodeSeek 签到"
 description: "用 Safari 打开 nodeseek.com 自动抓取登录 Cookie，每天 8:00 自动签到并通知结果"
 author: "EdwardRegal"
-homepage: "https://github.com/EdwardRegal/nodeseek-egern-module"
+homepage: "https://github.com/EdwardRegal/egern-modules/tree/main/nodeseek"
 icon: "checkmark.seal.fill"
 
 mitm:
@@ -12,7 +12,7 @@ scriptings:
   - http_request:
       name: "NodeSeek Cookie"
       match: "^https://www\\.nodeseek\\.com/"
-      script_url: "https://raw.githubusercontent.com/EdwardRegal/nodeseek-egern-module/main/nodeseek-cookie.js"
+      script_url: "https://raw.githubusercontent.com/EdwardRegal/egern-modules/main/nodeseek/nodeseek-cookie.js"
       update_interval: 86400
       timeout: 10
       body_required: false
@@ -20,6 +20,6 @@ scriptings:
   - schedule:
       name: "NodeSeek 签到"
       cron: "0 8 * * *"
-      script_url: "https://raw.githubusercontent.com/EdwardRegal/nodeseek-egern-module/main/nodeseek-checkin.js"
+      script_url: "https://raw.githubusercontent.com/EdwardRegal/egern-modules/main/nodeseek/nodeseek-checkin.js"
       update_interval: 86400
       timeout: 60
