@@ -2,6 +2,7 @@
 #!desc = 抓取 QQ 经典农场网关握手链接中的登录 code，通知并一键复制到剪贴板
 #!author = EdwardRegal
 #!homepage = https://github.com/EdwardRegal/egern-modules/tree/main/loon/qqfarm
+#!icon = https://raw.githubusercontent.com/EdwardRegal/egern-modules/main/loon/qqfarm/icon.png
 #!system = iOS,iPadOS
 #!loon_version = 3.5.1(983)
 #!date = 2026-12-30
