@@ -31,6 +31,15 @@
     return;
   }
 
+  // 只跳转 Safari 里点开的链接。NodeDock App 自己的请求（原生请求或内置
+  // WebView）UA 里没有 Safari/ 标记，一律放行，否则 App 内加载帖子页会被
+  // 重定向回 nodedock:// 深链，回复等操作随之失败。
+  var ua = getHeader(headers, "User-Agent") || "";
+  if (ua.indexOf("Safari/") === -1) {
+    $done({});
+    return;
+  }
+
   // 客户端内置 WebView 加载网页时放行，避免死循环。
   var referer = getHeader(headers, "Referer");
   if (

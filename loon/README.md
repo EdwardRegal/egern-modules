@@ -26,4 +26,4 @@
 - **图标**：Egern 的 SF Symbol 图标名在 Loon 插件里没有对应字段（`#!icon` 只接受图片 URL）；QQ 经典农场插件已带游戏图标（`qqfarm/icon.png`），NodeDock 插件已带 NodeSeek 图标（`nodedock/icon.png`），NodeSeek 签到插件暂未带图标。
 - **通知细节**：QQ 农场通知的提示音/停留时长在 Loon 无对应项；点击复制 Code、NodeSeek 通知点击打开首页均保留。
 - **QQ 农场匹配**：wss 握手经 MITM 后以 https 请求到达脚本，插件只匹配 `https://gate-obt.nqf.qq.com/`；Egern 版的 `http_captures` 在 Loon 不需要，MITM hostname 已覆盖。
-- **QUIC 拒绝已移除**：Egern 版对 nodeseek.com 拒绝 QUIC 以便 MITM 拦截；Loon 版实测装上后 NodeDock 内回复帖子/私信失败（关插件恢复），故先移除该规则验证是否为元凶。若 Safari 点帖子链接不再跳转，说明浏览器走了 HTTP/3 绕过 MITM，需要另行处理。
+- **QUIC 拒绝已移除**：Egern 版对 nodeseek.com 拒绝 QUIC 以便 MITM 拦截；Loon 版实测装上后 NodeDock 内回复帖子失败（关插件恢复），移除 QUIC 规则后跳转仍正常但回复仍失败，故不是 QUIC 的问题。现改为只跳转 UA 带 `Safari/` 的请求，NodeDock App 自己的请求（原生或内置 WebView，UA 无 Safari 标记）一律放行，避免 App 内加载帖子页被重定向回深链。
