@@ -23,7 +23,7 @@
 - **存储不互通**：Loon 的脚本存储和 Egern 是两套，NodeSeek 的 Cookie 需要在 Loon 下用 Safari 重新打开一次 nodeseek.com 抓取；QQ 农场的去重记录同理从零开始。
 - **随机签到改走插件参数**：NodeSeek 插件里有「随机签到」开关和「签到时间」Cron 参数，不再需要改存储键 `nodeseek_random`（脚本仍兼容该键）。
 - **同一请求只跑一条 Request Script**：Loon 对同一请求只执行第一条命中的请求脚本，所以 Cookie 抓取排除了帖子页（`post-` 开头），帖子页交给 NodeDock 跳转插件处理；在帖子页不会抓 Cookie，打开任意其他页面即可。
-- **图标**：Egern 的 SF Symbol 图标名在 Loon 插件里没有对应字段（`#!icon` 只接受图片 URL）；QQ 经典农场插件已带游戏图标（`qqfarm/icon.png`），NodeSeek 与 NodeDock 两个插件暂未带图标。
+- **图标**：Egern 的 SF Symbol 图标名在 Loon 插件里没有对应字段（`#!icon` 只接受图片 URL）；QQ 经典农场插件已带游戏图标（`qqfarm/icon.png`），NodeDock 插件已带 NodeSeek 图标（`nodedock/icon.png`），NodeSeek 签到插件暂未带图标。
 - **通知细节**：QQ 农场通知的提示音/停留时长在 Loon 无对应项；点击复制 Code、NodeSeek 通知点击打开首页均保留。
 - **QQ 农场匹配**：wss 握手经 MITM 后以 https 请求到达脚本，插件只匹配 `https://gate-obt.nqf.qq.com/`；Egern 版的 `http_captures` 在 Loon 不需要，MITM hostname 已覆盖。
 - **QUIC 拒绝**：NodeDock 插件用 `AND,((DOMAIN-SUFFIX,nodeseek.com),(PROTOCOL,QUIC)),REJECT` 等价实现 Egern 版的 QUIC 拒绝规则。

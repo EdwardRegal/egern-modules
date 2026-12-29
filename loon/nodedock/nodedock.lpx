@@ -2,6 +2,7 @@
 #!desc = 点开 NodeSeek 帖子链接时直接在 NodeDock 中打开（nodedock://topic/<id>?floor=<楼层>），NodeDock 自身请求不受影响
 #!author = EdwardRegal
 #!homepage = https://github.com/EdwardRegal/egern-modules/tree/main/loon/nodedock
+#!icon = https://raw.githubusercontent.com/EdwardRegal/egern-modules/main/loon/nodedock/icon.png
 #!system = iOS,iPadOS
 #!loon_version = 3.5.1(983)
 #!date = 2026-12-30
