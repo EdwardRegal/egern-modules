@@ -8,6 +8,11 @@
 #!date = 2026-12-30
 #!tag = NodeSeek,NodeDock
 
+[Rule]
+# NodeDock App 自己的请求走直连，尽量避开 MITM 解密对回复的影响；
+# Safari 的请求 UA 不含 NodeDock，不受影响，仍可被脚本跳转。
+AND,((DOMAIN-SUFFIX,nodeseek.com),(USER-AGENT,*NodeDock*)),DIRECT
+
 [Script]
 request if ${url} ~= /^https?:\/\/(www\.)?nodeseek\.com\/post-\d+/ then script("https://raw.githubusercontent.com/EdwardRegal/egern-modules/main/loon/nodedock/nodedock-redirect.js") with tag="NodeSeek 帖子跳转 NodeDock", timeout=10
 
