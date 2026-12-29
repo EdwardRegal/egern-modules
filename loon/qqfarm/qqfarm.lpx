@@ -1,0 +1,15 @@
+#!name = QQ 经典农场 Code 抓取
+#!desc = 抓取 QQ 经典农场网关握手链接中的登录 code，通知并一键复制到剪贴板
+#!author = EdwardRegal
+#!homepage = https://github.com/EdwardRegal/egern-modules/tree/main/loon/qqfarm
+#!system = iOS,iPadOS
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-30
+#!tag = QQ农场,抓包
+
+[Script]
+# wss 握手在 MITM 后以 https 请求形式到达脚本，故只匹配 https。
+request if ${url} ~= /^https:\/\/gate-obt\.nqf\.qq\.com\// then script("https://raw.githubusercontent.com/EdwardRegal/egern-modules/main/loon/qqfarm/qqfarm-capture.js") with tag="QQ 经典农场 Code 抓取", timeout=10
+
+[Mitm]
+hostname = gate-obt.nqf.qq.com
