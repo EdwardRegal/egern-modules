@@ -8,11 +8,6 @@
 #!date = 2026-12-30
 #!tag = NodeSeek,NodeDock
 
-[Rule]
-# Safari 等浏览器会对 Cloudflare 站点走 HTTP/3（QUIC），MITM 解不开 QUIC，
-# 脚本就收不到请求。只对 nodeseek.com 拒绝 QUIC，浏览器会自动退回 HTTPS（TCP）。
-AND,((DOMAIN-SUFFIX,nodeseek.com),(PROTOCOL,QUIC)),REJECT
-
 [Script]
 request if ${url} ~= /^https?:\/\/(www\.)?nodeseek\.com\/post-\d+/ then script("https://raw.githubusercontent.com/EdwardRegal/egern-modules/main/loon/nodedock/nodedock-redirect.js") with tag="NodeSeek 帖子跳转 NodeDock", timeout=10
 
